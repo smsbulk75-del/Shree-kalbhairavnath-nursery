@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Kalbhairavnath Nursery</title>
+  <!-- Font Awesome 5 (free) for icons -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f8faf7;
+      color: #1e2f23;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* header */
+    header {
+      background: #1a3a2b;
+      color: #f5f9f1;
+      padding: 1.2rem 0;
+      box-shadow: 0 6px 12px rgba(0,20,10,0.08);
+      border-bottom: 3px solid #b99b6b;
+    }
+
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .brand .sub {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      font-weight: 300;
+      margin-top: 0.1rem;
+    }
+
+    .brand i {
+      color: #d4b68a;
+      margin-right: 6px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+    }
+
+    nav a {
+      color: #e6ede7;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      border-bottom-color: #d4b68a;
+      color: #fff;
+    }
+
+    nav a.active {
+      border-bottom-color: #d4b68a;
+      color: #fff;
+    }
+
+    /* main */
+    main {
+      flex: 1;
+      padding: 2.5rem 0;
+    }
+
+    .page-section {
+      display: block;
+      animation: fade 0.25s ease;
+    }
+
+    .page-section.hidden {
+      display: none;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(0,20,10,0.06);
+      border: 1px solid #e2ebe0;
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1a3a2b;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #b99b6b;
+      padding-left: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #1e3d2b;
+      margin-top: 1.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card p, .card li {
+      color: #2b3f31;
+      font-size: 1.05rem;
+    }
+
+    .card ul {
+      padding-left: 1.8rem;
+      margin: 0.6rem 0 1rem;
+    }
+
+    .card li {
+      margin-bottom: 0.3rem;
+    }
+
+    .highlight-box {
+      background: #f1f7ef;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      margin-top: 1.5rem;
+      border-left: 6px solid #b99b6b;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f4f9f2;
+      padding: 1rem 1.5rem;
+      border-radius: 40px;
+      transition: 0.1s;
+      border: 1px solid #dfece0;
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      width: 2.6rem;
+      color: #1a3a2b;
+    }
+
+    .contact-item a {
+      color: #1a3a2b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      background: #f2f8f0;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      border: 1px solid #d2e2cf;
+    }
+
+    /* footer */
+    footer {
+      background: #0f261c;
+      color: #dce8db;
+      padding: 2rem 0 1.2rem;
+      margin-top: 1.5rem;
+      border-top: 3px solid #b99b6b;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cddfcb;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #f5fcf3;
+      text-decoration: underline;
+    }
+
+    .copy {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .copy i {
+      margin-right: 4px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.2rem 1rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      .brand h1 {
+        font-size: 1.6rem;
+      }
+      .footer-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+      .copy {
+        text-align: center;
+      }
+    }
+
+    /* small */
+    .text-muted {
+      opacity: 0.7;
+    }
+    .mt-1 { margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="brand">
+      <h1><i class="fas fa-seedling"></i> Shree Kalbhairavnath</h1>
+      <div class="sub"><i class="fas fa-leaf"></i> Ganesh Gulab Choudhari · Nursery & Gardens</div>
+    </div>
+    <nav id="mainNav">
+      <a href="#" data-page="home" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="#" data-page="contact"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="#" data-page="privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+      <a href="#" data-page="terms"><i class="fas fa-file-contract"></i> Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-section">
+      <div class="card">
+        <h2><i class="fas fa-tree" style="color: #1a3a2b; margin-right: 12px;"></i> Welcome to Shree Kalbhairavnath Nursery</h2>
+        <p style="font-size: 1.15rem; font-weight: 400;">Quality plants, expert care, and a passion for greenery — nurtured by <strong>Ganesh Gulab Choudhari</strong>.</p>
+        <div class="highlight-box">
+          <p><i class="fas fa-quote-left" style="color: #b99b6b; margin-right: 6px;"></i> We grow more than plants — we grow relationships with nature. Visit our nursery to explore a wide variety of ornamental, fruit, and medicinal plants.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.8rem 0 0.5rem;">
+          <div><i class="fas fa-check-circle" style="color: #2e6b40;"></i> Native & exotic plants</div>
+          <div><i class="fas fa-check-circle" style="color: #2e6b40;"></i> Organic gardening tips</div>
+          <div><i class="fas fa-check-circle" style="color: #2e6b40;"></i> Landscape consultation</div>
+        </div>
+        <p style="margin-top: 1.2rem;"><i class="fas fa-envelope" style="color: #1a3a2b;"></i> <strong>Email:</strong> ganeshchoudhari717171@gmail.com</p>
+        <p><i class="fas fa-map-pin" style="color: #1a3a2b;"></i> <strong>Location:</strong> Maharashtra, India (by appointment)</p>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page-section hidden">
+      <div class="card">
+        <h2><i class="fas fa-address-card" style="margin-right: 10px;"></i> Contact Us</h2>
+        <p>We’d love to hear from you. Reach out for plant inquiries, bulk orders, or expert advice.</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <i class="fas fa-user-circle"></i>
+            <div><strong>Ganesh Gulab Choudhari</strong><br><span class="text-muted">Proprietor</span></div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:ganeshchoudhari717171@gmail.com">ganeshchoudhari717171@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 98765 43210 <span class="text-muted">(example)</span></span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Shree Kalbhairavnath Nursery, <br>Maharashtra, India</span>
+          </div>
+        </div>
+        <div class="footer-note">
+          <i class="fas fa-clock"></i> Best time to visit: 8:00 AM – 6:00 PM (Mon–Sat)
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIVACY POLICY -->
+    <div id="page-privacy" class="page-section hidden">
+      <div class="card">
+        <h2><i class="fas fa-lock" style="margin-right: 10px;"></i> Privacy Policy</h2>
+        <p><em>Last updated: July 2026</em></p>
+        <p>At <strong>Shree Kalbhairavnath Nursery</strong>, we respect your privacy. This policy describes how we collect, use, and protect your personal information when you interact with us.</p>
+        <h3>Information We Collect</h3>
+        <ul>
+          <li><strong>Contact details</strong> — name, email address, phone number (when you reach out).</li>
+          <li><strong>Enquiry data</strong> — information you provide about your plant or gardening needs.</li>
+        </ul>
+        <h3>How We Use Your Data</h3>
+        <ul>
+          <li>To respond to your enquiries and provide nursery services.</li>
+          <li>To send occasional updates about new plant arrivals or events (only with your consent).</li>
+        </ul>
+        <h3>Data Protection</h3>
+        <p>We do not share your personal data with third parties except when required by law. All data is stored securely and accessed only by authorized staff.</p>
+        <h3>Your Rights</h3>
+        <p>You may request access, correction, or deletion of your personal data by contacting us via email.</p>
+        <p class="text-muted" style="margin-top: 1.2rem;"><i class="fas fa-leaf"></i> This policy may be updated periodically.</p>
+      </div>
+    </div>
+
+    <!-- TERMS & CONDITIONS -->
+    <div id="page-terms" class="page-section hidden">
+      <div class="card">
+        <h2><i class="fas fa-gavel" style="margin-right: 10px;"></i> Terms &amp; Conditions</h2>
+        <p><em>Effective: July 2026</em></p>
+        <p>By using our website or visiting our nursery, you agree to the following terms.</p>
+        <h3>General</h3>
+        <ul>
+          <li>All plants and products are subject to availability.</li>
+          <li>Prices may vary without prior notice.</li>
+          <li>We reserve the right to refuse service to any person.</li>
+        </ul>
+        <h3>Orders &amp; Payments</h3>
+        <ul>
+          <li>For bulk orders, a 30% advance payment may be required.</li>
+          <li>Payments are accepted via bank transfer or cash (on-site).</li>
+        </ul>
+        <h3>Delivery &amp; Pickup</h3>
+        <ul>
+          <li>Local delivery is available with additional charges.</li>
+          <li>Customers are responsible for plant care after delivery.</li>
+        </ul>
+        <h3>Liability</h3>
+        <p>We are not liable for any loss or damage arising from the use of our products or advice. Plants are living entities — we provide best-in-class guidance, but ultimate care rests with the customer.</p>
+        <p style="margin-top: 1rem;">For any questions, please <a href="#" data-page="contact" style="color: #1a3a2b; font-weight: 500;">contact us</a>.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-links">
+      <a href="#" data-page="home">Home</a>
+      <a href="#" data-page="contact">Contact</a>
+      <a href="#" data-page="privacy">Privacy</a>
+      <a href="#" data-page="terms">Terms</a>
+    </div>
+    <div class="copy">
+      <i class="far fa-copyright"></i> 2026 Shree Kalbhairavnath Nursery · Ganesh Gulab Choudhari
+    </div>
+  </div>
+  <div class="container" style="margin-top: 0.8rem; text-align: center; font-size: 0.8rem; opacity: 0.5;">
+    <i class="fas fa-seedling"></i> nurturing nature, one plant at a time
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const navLinks = document.querySelectorAll('#mainNav a');
+    const pages = {
+      home: document.getElementById('page-home'),
+      contact: document.getElementById('page-contact'),
+      privacy: document.getElementById('page-privacy'),
+      terms: document.getElementById('page-terms')
+    };
+
+    // function to show page and update nav
+    function showPage(pageId) {
+      // hide all pages
+      for (const [key, el] of Object.entries(pages)) {
+        if (el) {
+          el.classList.add('hidden');
+        }
+      }
+      // show selected
+      if (pages[pageId]) {
+        pages[pageId].classList.remove('hidden');
+      }
+
+      // update nav active class
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const dataPage = link.getAttribute('data-page');
+        if (dataPage === pageId) {
+          link.classList.add('active');
+        }
+      });
+
+      // push state (optional but helps)
+      if (history.pushState) {
+        const baseUrl = window.location.pathname.split('?')[0];
+        const newUrl = baseUrl + '?page=' + pageId;
+        history.pushState({ page: pageId }, '', newUrl);
+      }
+    }
+
+    // nav click handler
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+        if (page) {
+          showPage(page);
+        }
+      });
+    });
+
+    // handle back/forward with popstate
+    window.addEventListener('popstate', function(event) {
+      const state = event.state;
+      if (state && state.page) {
+        showPage(state.page);
+      } else {
+        // default to home if no state
+        const params = new URLSearchParams(window.location.search);
+        const pageParam = params.get('page');
+        if (pageParam && pages[pageParam]) {
+          showPage(pageParam);
+        } else {
+          showPage('home');
+        }
+      }
+    });
+
+    // on load: check URL param or default home
+    window.addEventListener('load', function() {
+      const params = new URLSearchParams(window.location.search);
+      const pageParam = params.get('page');
+      if (pageParam && pages[pageParam]) {
+        showPage(pageParam);
+      } else {
+        showPage('home');
+      }
+    });
+
+    // also handle any internal links with data-page (like in terms -> contact)
+    document.querySelectorAll('[data-page]').forEach(el => {
+      // but exclude nav links (already handled)
+      if (!el.closest('#mainNav')) {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          const page = this.getAttribute('data-page');
+          if (page) showPage(page);
+        });
+      }
+    });
+
+  })();
+</script>
+
+</body>
+</html>
